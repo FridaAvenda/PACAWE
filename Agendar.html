@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar</title>
+    <link rel="icon" href="../PaginasWe/Assets/logo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <img src="logo.png" height="50">
+    </a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="Index.html" style="color: #D4C4AE;">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Servicios.html" style="color: #D4C4AE;">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Agendar.html" style="color: #D4C4AE;">Agendar</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Ubicacion.html" style="color: #D4C4AE;">Ubicación</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Tendencias.html" style="color: #D4C4AE;">Tendencias</a></li>
+        <li class="nav-item"><a class="nav-link active" href="SobreNosotros.html" style="color: #D4C4AE;">Sobre Nosotros</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid p-0 position-relative">
+  <img src="Assets/FONDO.avif" class="w-100" alt="Fondo salón" style="height: 800px; object-fit: cover;">
+
+  <div class="position-absolute top-50 start-50 translate-middle w-75">
+    <div class="card shadow p-4" style="border-radius: 20px;">
+
+      <h2 class="text-center mb-4">Agenda tu cita</h2>
+
+      <div class="row g-3">
+        <!-- Campo Nombre: al escribir llama a guardarDato() para guardar el valor -->
+        <div class="col-md-6">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" id="inputNombre"
+            onfocus="this.style.backgroundColor='yellow'"
+            onblur="this.style.backgroundColor='white'"
+            oninput="guardarDato('nombre', this.value)"
+            placeholder="Tu nombre">
+        </div>
+        <!-- Campo Apellido: mismo comportamiento que Nombre -->
+        <div class="col-md-6">
+          <label class="form-label">Apellido</label>
+          <input type="text" class="form-control" id="inputApellido"
+            onfocus="this.style.backgroundColor='yellow'"
+            onblur="this.style.backgroundColor='white'"
+            oninput="guardarDato('apellido', this.value)"
+            placeholder="Tu apellido">
+        </div>
+        <!-- Campo Teléfono: tipo tel para mostrar teclado numérico -->
+        <div class="col-md-6">
+          <label class="form-label">Teléfono</label>
+          <input type="tel" class="form-control" id="inputTelefono"
+            onfocus="this.style.backgroundColor='yellow'"
+            onblur="this.style.backgroundColor='white'"
+            oninput="guardarDato('telefono', this.value)"
+            placeholder="Ej. 4421234567">
+        </div>
+         <!-- Campo Servicio: el atributo list conecta con el datalist
+             para mostrar sugerencias al usuario mientras escribe -->
+        <div class="col-md-6">
+          <label class="form-label">Servicio</label>
+          <input type="text" class="form-control" id="inputServicio"
+            onfocus="this.style.backgroundColor='yellow'"
+            onblur="this.style.backgroundColor='white'"
+            oninput="guardarDato('servicio', this.value)"
+            placeholder="Gel, Rubber, Diseño..."
+            list="listaServicios">
+          <datalist id="listaServicios">
+            <option value="Gel Semipermanente">
+            <option value="Nivelación de Rubber">
+            <option value="Diseño de Uñas">
+          </datalist>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-control" id="inputFecha"
+            onfocus="this.style.backgroundColor='yellow'"
+            onblur="this.style.backgroundColor='white'"
+            oninput="guardarDato('fecha', this.value)">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Hora</label>
+          <input type="time" class="form-control" id="inputHora"
+            onfocus="this.style.backgroundColor='yellow'"
+            onblur="this.style.backgroundColor='white'"
+            oninput="guardarDato('hora', this.value)"
+            list="listaHoras">
+          <datalist id="listaHoras">
+            <option value="09:00">
+            <option value="11:00">
+            <option value="13:00">
+            <option value="15:00">
+            <option value="17:00">
+            <option value="19:00">
+          </datalist>
+        </div>
+        <!-- Botón que llama a agendarCita() para validar y mostrar el resumen -->
+        <div class="col-12">
+          <button class="btn btn-dark w-100" type="button" onclick="agendarCita()">
+            Agendar cita
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="text-center p-4 mt-5" style="background-color: #e4ded5;">
+  <h5>Salón de Uñas</h5>
+  <p>Belleza, estilo y cuidado en cada detalle.</p>
+  <p>© 2026 Todos los derechos reservados</p>
+</footer>
+<!-- Se enlaza el archivo JS que contiene toda la lógica del formulario -->
+<script src="JS/Agenda.js"></script>
+</body>
+</html>
